@@ -122,7 +122,7 @@ open class AKCompressor: AKNode, AKToggleable, AUEffect, AKInput {
 
         let effect = _Self.effect
         self.internalEffect = effect
-        AudioKit.engine.attach(effect)
+            AK.engine.attach(effect)
         au = AUWrapper(effect)
 
         input?.connect(to: inputMixer)
@@ -162,7 +162,7 @@ open class AKCompressor: AKNode, AKToggleable, AUEffect, AKInput {
     /// Disconnect the node
     open override func detach() {
         stop()
-        AudioKit.detach(nodes: [inputGain.avAudioUnitOrNode, effectGain.avAudioUnitOrNode, mixer.avAudioNode])
-        AudioKit.engine.detach(self.internalEffect)
+        AK.detach(nodes: [inputGain.avAudioUnitOrNode, effectGain.avAudioUnitOrNode, mixer.avAudioNode])
+        AK.engine.detach(self.internalEffect)
     }
 }

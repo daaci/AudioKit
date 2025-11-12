@@ -157,14 +157,14 @@ open class AKDynamicsProcessor: AKNode, AKToggleable, AUEffect, AKInput {
         let effect = _Self.effect
         self.internalEffect = effect
 
-        AudioKit.engine.attach(effect)
+            AK.engine.attach(effect)
 
         au = AUWrapper(effect)
 
         if let node = effectGain?.avAudioNode {
-            AudioKit.engine.connect(node, to: effect)
+            AK.engine.connect(node, to: effect)
         }
-        AudioKit.engine.connect(effect, to: mixer.avAudioNode)
+            AK.engine.connect(effect, to: mixer.avAudioNode)
 
         super.init(avAudioNode: mixer.avAudioNode)
 
@@ -204,10 +204,10 @@ open class AKDynamicsProcessor: AKNode, AKToggleable, AUEffect, AKInput {
     open override func detach() {
         stop()
 
-        AudioKit.detach(nodes: [inputMixer.avAudioNode,
+        AK.detach(nodes: [inputMixer.avAudioNode,
                                 inputGain!.avAudioNode,
                                 effectGain!.avAudioNode,
                                 mixer.avAudioNode])
-        AudioKit.engine.detach(self.internalEffect)
+        AK.engine.detach(self.internalEffect)
     }
 }

@@ -86,11 +86,11 @@ open class AKLowShelfFilter: AKNode, AKToggleable, AUEffect, AKInput {
 
         super.init(avAudioNode: mixer.avAudioNode)
 
-        AudioKit.engine.attach(effect)
+            AK.engine.attach(effect)
         if let node = effectGain?.avAudioNode {
-            AudioKit.engine.connect(node, to: effect)
+            AK.engine.connect(node, to: effect)
         }
-        AudioKit.engine.connect(effect, to: mixer.avAudioNode)
+            AK.engine.connect(effect, to: mixer.avAudioNode)
 
         au[kAULowShelfParam_CutoffFrequency] = cutoffFrequency
         au[kAULowShelfParam_Gain] = gain
@@ -122,10 +122,10 @@ open class AKLowShelfFilter: AKNode, AKToggleable, AUEffect, AKInput {
     open override func detach() {
         stop()
 
-        AudioKit.detach(nodes: [inputMixer.avAudioNode,
+        AK.detach(nodes: [inputMixer.avAudioNode,
                                 inputGain!.avAudioNode,
                                 effectGain!.avAudioNode,
                                 mixer.avAudioNode])
-        AudioKit.engine.detach(self.internalEffect)
+        AK.engine.detach(self.internalEffect)
     }
 }

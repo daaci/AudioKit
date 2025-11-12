@@ -16,7 +16,7 @@ open class AKAudioUnitInstrument: AKMIDIInstrument {
         super.init()
         midiInstrument = audioUnit
 
-        AudioKit.engine.attach(audioUnit)
+        AK.engine.attach(audioUnit)
 
         // assign the output to the mixer
         avAudioUnit = audioUnit

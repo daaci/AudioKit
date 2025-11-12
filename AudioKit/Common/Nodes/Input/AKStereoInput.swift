@@ -35,7 +35,7 @@
 
         #if !os(tvOS)
         AKSettings.audioInputEnabled = true
-        AudioKit.engine.inputNode.connect(to: self.avAudioNode)
+        AK.engine.inputNode.connect(to: self.avAudioNode)
         #endif
     }
 

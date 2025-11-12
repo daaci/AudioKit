@@ -103,6 +103,6 @@ open class AKDecimator: AKNode, AKToggleable, AUEffect, AKInput {
     /// Disconnect the node
     open override func detach() {
         stop()
-        AudioKit.detach(nodes: [self.avAudioUnitOrNode])
+        AK.detach(nodes: [self.avAudioUnitOrNode])
     }
 }

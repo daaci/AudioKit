@@ -112,6 +112,6 @@ open class AKRingModulator: AKNode, AKToggleable, AUEffect, AKInput {
     /// Disconnect the node
     open override func detach() {
         stop()
-        AudioKit.detach(nodes: [self.avAudioNode])
+        AK.detach(nodes: [self.avAudioNode])
     }
 }

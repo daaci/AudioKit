@@ -21,7 +21,7 @@ public typealias AKCallback = () -> Void
 public typealias AKMIDICallback = (MIDIByte, MIDIByte, MIDIByte) -> Void
 
 /// Top level AudioKit managing class
-open class AudioKit: NSObject {
+open class AK: NSObject {
     #if !os(macOS)
     public static let deviceSampleRate = AVAudioSession.sharedInstance().sampleRate
     #else
@@ -39,7 +39,7 @@ open class AudioKit: NSObject {
                 _ = _engine.inputNode
             }
             #endif
-            _ = AudioKit.deviceSampleRate
+            _ = AK.deviceSampleRate
             return _engine
         }
         set {
